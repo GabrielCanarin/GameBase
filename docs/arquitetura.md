@@ -50,6 +50,7 @@ Regras: Core e Database não dependem de nada; módulo depende só de Core/Datab
 | asmdef | Referência por nome, nunca GUID | IA/humano editam como texto simples |
 | DI | Composition root manual (`GameBootstrap`) | Sem framework: menos magia, mais rastreável |
 | Cenas/prefabs | Nunca editados textualmente | Grafo de fileIDs frágil; ver rule cenas-e-prefabs |
+| Performance | Higiene baseline sempre (zero aloc/frame, pooling); otimização profunda só com Profiler | Jogo não pesa por culpa do código, sem sacrificar clareza |
 
 ## Pegadinhas do ambiente
 

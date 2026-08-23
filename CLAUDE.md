@@ -1,14 +1,15 @@
 # GameBase — Template Unity para Desenvolvimento Guiado por IA
 
-Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento é guiado por TDD e por cinco pilares de arquitetura. Este arquivo é o hub: as regras detalhadas estão em `.claude/rules/`, a filosofia em `docs/`.
+Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento é guiado por TDD e por seis pilares de arquitetura. Este arquivo é o hub: as regras detalhadas estão em `.claude/rules/`, a filosofia em `docs/`.
 
-## Os 5 pilares
+## Os 6 pilares
 
 1. **Game Database — ALWAYS START WITH THE DATA**: valor de gameplay nunca é hardcoded; vive em uma `Definition` (ScriptableObject) registrada no `GameDatabase.asset`. → `docs/pilares/02-game-database.md`
 2. **Simulation & View**: regra de jogo vive em classe C# pura (testável sem editor); MonoBehaviour é adapter/view fino. → `docs/pilares/04-simulation-view.md`
 3. **Dealing With Time**: simulação nunca lê `Time.deltaTime` direto; recebe `deltaTime` via `ITickable.Tick` do `SimulationLoop` (pause/timescale/determinismo). → `docs/pilares/03-dealing-with-time.md`
 4. **Reusable Systems & Glue**: mecânicas viram módulos independentes em `Assets/Modules/`; glue desacoplada usa event channels. → `docs/pilares/01-reusable-systems.md`
 5. **DOD + TDD**: dados separados de lógica; lógica de simulação NUNCA nasce sem um teste vermelho antes. → `docs/pilares/05-dod-tdd.md`
+6. **Performance by Default**: limpo E leve — zero alocação por frame em hot path, referências cacheadas, pooling; otimização além disso só com Profiler. → `docs/pilares/06-performance.md`
 
 ## Mapa do repositório
 
@@ -26,7 +27,7 @@ Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento 
 
 ## Regra de ouro
 
-Antes de criar ou editar qualquer arquivo, siga a rule do tipo (elas carregam automaticamente ao tocar no tipo de arquivo; na dúvida leia em `.claude/rules/`): `csharp.md`, `monobehaviour.md`, `scriptableobject.md`, `testes.md`, `asmdef.md`, `editor-scripts.md`, `cenas-e-prefabs.md`, `input-actions.md`, `modulos.md`, `markdown-docs.md`.
+Antes de criar ou editar qualquer arquivo, siga a rule do tipo (elas carregam automaticamente ao tocar no tipo de arquivo; na dúvida leia em `.claude/rules/`): `csharp.md`, `performance.md`, `monobehaviour.md`, `scriptableobject.md`, `testes.md`, `asmdef.md`, `editor-scripts.md`, `cenas-e-prefabs.md`, `input-actions.md`, `modulos.md`, `markdown-docs.md`.
 
 Na dúvida sobre como estruturar algo novo, **copie o padrão do módulo Health** (`Assets/Modules/Health/`).
 
@@ -64,3 +65,5 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 - Commitar arquivo de `Assets/` sem `.meta`, deletar+recriar asset (perde GUID), mover asset sem mover o `.meta` junto.
 - Instalar pacotes/frameworks sem perguntar ao usuário.
 - C# 10+: sem file-scoped namespace, sem `required`; evite `init` (Unity 6 = C# 9).
+- Alocação por frame em hot path: LINQ, `new` de coleção, closure, string em `Tick`/`Update`/handler frequente (ver `.claude/rules/performance.md`).
+- `Instantiate`/`Destroy` em loop de gameplay — spawn frequente usa `ObjectPool<T>`.

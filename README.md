@@ -2,13 +2,14 @@
 
 Template base em Unity 6 (URP, 3D) para desenvolvimento de jogos guiado por IA, com TDD e arquitetura modular. Este repositório é o ponto de partida dos jogos: clone, derive e desenvolva com as regras já codificadas para o assistente (Claude Code) seguir.
 
-## Filosofia (os 5 pilares)
+## Filosofia (os 6 pilares)
 
 1. **Game Database — always start with the data**: valores de gameplay vivem em ScriptableObjects (`Definition`) catalogados no `GameDatabase.asset`, nunca no código.
 2. **Simulation & View**: regras em classes C# puras testáveis; MonoBehaviours são adapters/views finos.
 3. **Dealing With Time**: o tempo entra por um único funil (`SimulationLoop`/`ITickable`) — pause, timescale e testes determinísticos de graça.
 4. **Reusable Systems & Glue**: cada mecânica é um módulo independente em `Assets/Modules/`, documentado e publicável.
 5. **DOD + TDD**: dados separados de lógica; lógica nasce de teste vermelho.
+6. **Performance by Default**: zero alocação por frame em hot path, pooling e referências cacheadas — o jogo nunca pesa por culpa do código.
 
 Detalhes: `docs/arquitetura.md` e `docs/pilares/`.
 

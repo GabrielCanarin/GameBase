@@ -63,6 +63,7 @@ namespace GameBase.Modules.Health
 - Singleton estático (`public static X Instance`).
 - Campos públicos mutáveis serializados (use `[SerializeField] private`).
 - `Update` fazendo trabalho de simulação.
+- Alocação por frame e `Instantiate`/`Destroy` em loop de gameplay — pooling (`UnityEngine.Pool.ObjectPool<T>`); ver `.claude/rules/performance.md`.
 
 ## Checklist
 

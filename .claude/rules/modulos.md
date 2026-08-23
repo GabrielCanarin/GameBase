@@ -55,4 +55,5 @@ Assets/Modules/<Nome>/
 - [ ] README completo, sem TODOs
 - [ ] Zero referências fora de Core/Database
 - [ ] Nenhum valor de gameplay hardcoded (tudo na Definition)
+- [ ] Hot paths sem alocação por frame (`.claude/rules/performance.md`)
 - [ ] `/publicar-modulo <Nome>` passa o checklist e gera package.json/CHANGELOG
