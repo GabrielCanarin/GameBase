@@ -11,6 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d76e41c3514c46f48089a7eb98df7992, type: 3}
   m_Name: GameDatabase
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   definitions:
   - {fileID: 11400000, guid: 9500ed5ea31245b0b939b969b72913e8, type: 2}
