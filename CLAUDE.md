@@ -52,6 +52,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 ## Convenções rápidas
 
 - Código C#, nomes e comentários em **inglês**; docs/rules/commits em **PT-BR**.
+- Input: sempre o **Input System** (`.inputactions` em `_Project/Input/`; rule `input-actions.md`). Câmera: sempre **Cinemachine 3** (`Unity.Cinemachine`, controle por `Priority`; guia em `docs/guias/camera-cinemachine.md`).
 - Namespace = nome do asmdef. IDs de Definition: `modulo.nome_snake` (ex.: `health.dummy`).
 - Comentário só quando necessário: no máximo 1–3 linhas no topo do arquivo; nada linha a linha.
 - Arquivo criado fora do editor precisa de `.meta` antes do commit: rode `scripts/new-metas.ps1` (editor aberto) ou uma passada batch do Unity (editor fechado).
@@ -62,6 +63,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 - Hardcodar valores de gameplay (sempre `Definition` + `GameDatabase`).
 - `static` mutável / singletons estáticos.
 - `UnityEngine.Input` (o projeto usa Input System exclusivo — API legada lança exceção).
+- Mover a Main Camera ou escrever camera controller próprio — câmera é Cinemachine 3 (atenção: API 3.x, `CinemachineCamera`, não os tutoriais 2.x).
 - Commitar arquivo de `Assets/` sem `.meta`, deletar+recriar asset (perde GUID), mover asset sem mover o `.meta` junto.
 - Instalar pacotes/frameworks sem perguntar ao usuário.
 - C# 10+: sem file-scoped namespace, sem `required`; evite `init` (Unity 6 = C# 9).

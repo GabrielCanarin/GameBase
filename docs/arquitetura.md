@@ -51,6 +51,8 @@ Regras: Core e Database não dependem de nada; módulo depende só de Core/Datab
 | DI | Composition root manual (`GameBootstrap`) | Sem framework: menos magia, mais rastreável |
 | Cenas/prefabs | Nunca editados textualmente | Grafo de fileIDs frágil; ver rule cenas-e-prefabs |
 | Performance | Higiene baseline sempre (zero aloc/frame, pooling); otimização profunda só com Profiler | Jogo não pesa por culpa do código, sem sacrificar clareza |
+| Input | Input System exclusivo (API legada desligada) | Rebinding, multi-device, integração com Cinemachine |
+| Câmera | Cinemachine 3 (`CinemachineCamera` + Brain, controle por Priority) | Nunca reimplementar câmera na mão; ver `docs/guias/camera-cinemachine.md` |
 
 ## Pegadinhas do ambiente
 
