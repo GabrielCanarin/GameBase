@@ -1,0 +1,17 @@
+{
+  "name": "GameBase.Modules.Health",
+  "rootNamespace": "GameBase.Modules.Health",
+  "references": [
+    "GameBase.Core",
+    "GameBase.Database"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
