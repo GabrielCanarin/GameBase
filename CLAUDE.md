@@ -1,0 +1,66 @@
+# GameBase — Template Unity para Desenvolvimento Guiado por IA
+
+Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento é guiado por TDD e por cinco pilares de arquitetura. Este arquivo é o hub: as regras detalhadas estão em `.claude/rules/`, a filosofia em `docs/`.
+
+## Os 5 pilares
+
+1. **Game Database — ALWAYS START WITH THE DATA**: valor de gameplay nunca é hardcoded; vive em uma `Definition` (ScriptableObject) registrada no `GameDatabase.asset`. → `docs/pilares/02-game-database.md`
+2. **Simulation & View**: regra de jogo vive em classe C# pura (testável sem editor); MonoBehaviour é adapter/view fino. → `docs/pilares/04-simulation-view.md`
+3. **Dealing With Time**: simulação nunca lê `Time.deltaTime` direto; recebe `deltaTime` via `ITickable.Tick` do `SimulationLoop` (pause/timescale/determinismo). → `docs/pilares/03-dealing-with-time.md`
+4. **Reusable Systems & Glue**: mecânicas viram módulos independentes em `Assets/Modules/`; glue desacoplada usa event channels. → `docs/pilares/01-reusable-systems.md`
+5. **DOD + TDD**: dados separados de lógica; lógica de simulação NUNCA nasce sem um teste vermelho antes. → `docs/pilares/05-dod-tdd.md`
+
+## Mapa do repositório
+
+| Caminho | Propósito |
+|---|---|
+| `Assets/GameBase/Core/` | Núcleo reutilizável: `SimulationLoop`, `ITickable`, `IClock`, event channels |
+| `Assets/GameBase/Database/` | `GameDatabase`, `Definition`, validação e tooling de editor |
+| `Assets/Modules/<Nome>/` | Um módulo de mecânica por pasta (Runtime + Tests + README). **Health é a referência viva** |
+| `Assets/_Project/` | Específico do jogo derivado: cenas, settings, dados (`Data/`), scripts de composição |
+| `Assets/_Project/Data/` | `GameDatabase.asset` + instâncias de Definition por módulo |
+| `.claude/rules/` | Padrão de escrita por tipo de arquivo (carregadas automaticamente por glob) |
+| `.claude/commands/` | Fluxos: `/tdd`, `/novo-modulo`, `/novo-dado`, `/rodar-testes`, `/publicar-modulo` |
+| `docs/` | Arquitetura, pilares e guias |
+| `scripts/` | `run-tests.ps1` (testes via CLI) e `new-metas.ps1` (gera .meta com editor aberto) |
+
+## Regra de ouro
+
+Antes de criar ou editar qualquer arquivo, siga a rule do tipo (elas carregam automaticamente ao tocar no tipo de arquivo; na dúvida leia em `.claude/rules/`): `csharp.md`, `monobehaviour.md`, `scriptableobject.md`, `testes.md`, `asmdef.md`, `editor-scripts.md`, `cenas-e-prefabs.md`, `input-actions.md`, `modulos.md`, `markdown-docs.md`.
+
+Na dúvida sobre como estruturar algo novo, **copie o padrão do módulo Health** (`Assets/Modules/Health/`).
+
+## Fluxo TDD (obrigatório para lógica de simulação)
+
+1. Comece pelo dado: crie/ajuste a `Definition` primeiro.
+2. Escreva UM teste que falha (EditMode para lógica pura).
+3. Rode e confirme o vermelho. 4. Implementação mínima. 5. Verde. 6. Refatore. 7. Repita.
+
+Use `/tdd <descrição da feature>` para seguir o fluxo guiado.
+
+## Como rodar testes
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   # ou EditMode | PlayMode
+```
+
+- Exige o **editor Unity fechado** (o script detecta e avisa). Exit 0 = verde.
+- Caminho do Unity: `UNITY_PATH` ou o padrão `C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Unity.exe`.
+- Falha de teste NUNCA se resolve enfraquecendo a asserção.
+
+## Convenções rápidas
+
+- Código C#, nomes e comentários em **inglês**; docs/rules/commits em **PT-BR**.
+- Namespace = nome do asmdef. IDs de Definition: `modulo.nome_snake` (ex.: `health.dummy`).
+- Comentário só quando necessário: no máximo 1–3 linhas no topo do arquivo; nada linha a linha.
+- Arquivo criado fora do editor precisa de `.meta` antes do commit: rode `scripts/new-metas.ps1` (editor aberto) ou uma passada batch do Unity (editor fechado).
+
+## Proibições
+
+- Editar `.unity`/`.prefab` textualmente (use editor scripts via `-executeMethod` ou instrua o usuário).
+- Hardcodar valores de gameplay (sempre `Definition` + `GameDatabase`).
+- `static` mutável / singletons estáticos.
+- `UnityEngine.Input` (o projeto usa Input System exclusivo — API legada lança exceção).
+- Commitar arquivo de `Assets/` sem `.meta`, deletar+recriar asset (perde GUID), mover asset sem mover o `.meta` junto.
+- Instalar pacotes/frameworks sem perguntar ao usuário.
+- C# 10+: sem file-scoped namespace, sem `required`; evite `init` (Unity 6 = C# 9).
