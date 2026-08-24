@@ -66,6 +66,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 - Mover a Main Camera ou escrever camera controller próprio — câmera é Cinemachine 3 (atenção: API 3.x, `CinemachineCamera`, não os tutoriais 2.x).
 - Commitar arquivo de `Assets/` sem `.meta`, deletar+recriar asset (perde GUID), mover asset sem mover o `.meta` junto.
 - Instalar pacotes/frameworks sem perguntar ao usuário.
+- Commitar asset binário (imagem, áudio, modelo) NESTE repositório template — binários viram LFS e o GitHub não permite template com LFS. Arte pertence aos jogos derivados (lá o LFS já configurado assume).
 - C# 10+: sem file-scoped namespace, sem `required`; evite `init` (Unity 6 = C# 9).
 - Alocação por frame em hot path: LINQ, `new` de coleção, closure, string em `Tick`/`Update`/handler frequente (ver `.claude/rules/performance.md`).
 - `Instantiate`/`Destroy` em loop de gameplay — spawn frequente usa `ObjectPool<T>`.

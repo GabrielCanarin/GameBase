@@ -55,6 +55,8 @@ O `CLAUDE.md` orienta o assistente; as rules em `.claude/rules/` carregam automa
 
 ## Derivando um jogo
 
+Importante: **este repositório template não recebe assets binários** (imagens, áudio, modelos) — o GitHub não permite marcar como template repositórios com conteúdo LFS. Arte vive nos jogos derivados, onde o LFS já configurado no `.gitattributes` assume automaticamente.
+
 1. Novo repositório a partir deste template.
 2. Renomeie produto/empresa em `ProjectSettings > Player`.
 3. Desenvolva as mecânicas como módulos (`/novo-modulo`) e o específico do jogo em `_Project`.

@@ -149,4 +149,3 @@ Packages/packages-lock.json linguist-generated
 *.skel.bytes            lfs
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
-Assets/TutorialInfo/Icons/URP.png !text !filter !merge !diff
