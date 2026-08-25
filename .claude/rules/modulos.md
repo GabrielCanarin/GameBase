@@ -28,7 +28,7 @@ Assets/Modules/<Nome>/
 
 1. **`<Nome>`** — simulação pura: estado + regras + eventos `Action<T>`. Construída com valores primitivos.
 2. **`<Nome>Definition : Definition`** — os dados. `Create()` fabrica a simulação.
-3. **`<Nome>Component : MonoBehaviour`** — cria no `Awake`, registra `ITickable` no runner em `OnEnable`/`OnDisable`.
+3. **`<Nome>Component : MonoBehaviour`** — cria a simulação no primeiro acesso (e no `Awake`), registra `ITickable` no runner em `OnEnable`/`OnDisable`; referência obrigatória ausente falha alto com mensagem clara.
 4. **`<Nome>View : MonoBehaviour`** — assina eventos da simulação, só apresenta.
 
 ## Dependências

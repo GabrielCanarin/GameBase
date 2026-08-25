@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace GameBase.Modules.Health
@@ -7,6 +8,15 @@ namespace GameBase.Modules.Health
     {
         [SerializeField] private HealthComponent source;
         [SerializeField] private Transform fill;
+
+        private void Awake()
+        {
+            if (source == null || fill == null)
+            {
+                throw new InvalidOperationException(
+                    $"HealthBarView on '{name}' needs both a HealthComponent source and a fill Transform assigned in the Inspector.");
+            }
+        }
 
         private void OnEnable()
         {

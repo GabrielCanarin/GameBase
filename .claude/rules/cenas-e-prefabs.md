@@ -30,5 +30,5 @@ paths:
 ## Checklist
 
 - [ ] Nenhum `.unity`/`.prefab` editado à mão
-- [ ] `git status` não mostra arquivo de Assets sem par `.meta`
+- [ ] `scripts/check-metas.ps1` passa (todo asset com `.meta`, nenhum `.meta` órfão, nenhum binário)
 - [ ] Movimentações levaram o `.meta` junto

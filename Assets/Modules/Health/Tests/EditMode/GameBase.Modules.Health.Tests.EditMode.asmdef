@@ -2,6 +2,7 @@
   "name": "GameBase.Modules.Health.Tests.EditMode",
   "rootNamespace": "GameBase.Modules.Health.Tests",
   "references": [
+    "GameBase.TestUtilities",
     "GameBase.Modules.Health",
     "GameBase.Core",
     "GameBase.Database",

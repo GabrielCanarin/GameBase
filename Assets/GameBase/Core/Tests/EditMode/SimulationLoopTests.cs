@@ -134,5 +134,74 @@ namespace GameBase.Core.Tests
             loop.Unregister(tickable);
             Assert.AreEqual(0, loop.Count);
         }
+
+        [Test]
+        public void TimeScale_Negative_Throws()
+        {
+            var loop = new SimulationLoop();
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => loop.TimeScale = -1f);
+        }
+
+        [Test]
+        public void Register_ThenUnregister_DuringTick_NeverTicks()
+        {
+            var loop = new SimulationLoop();
+            var target = new RecordingTickable();
+            var actor = new RecordingTickable();
+            actor.OnTick = _ =>
+            {
+                loop.Register(target);
+                loop.Unregister(target);
+            };
+            loop.Register(actor);
+
+            loop.Tick(0.5f);
+            loop.Tick(0.5f);
+
+            Assert.IsEmpty(target.ReceivedDeltaTimes);
+            Assert.AreEqual(1, loop.Count);
+        }
+
+        [Test]
+        public void Unregister_ThenRegister_DuringTick_KeepsTickingOnce()
+        {
+            var loop = new SimulationLoop();
+            var target = new RecordingTickable();
+            var actor = new RecordingTickable();
+            actor.OnTick = _ =>
+            {
+                loop.Unregister(target);
+                loop.Register(target);
+            };
+            loop.Register(actor);
+            loop.Register(target);
+
+            loop.Tick(0.5f);
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(2, target.ReceivedDeltaTimes.Count);
+            Assert.AreEqual(2, loop.Count);
+        }
+
+        [Test]
+        public void Tick_WhenTickableThrows_StillAppliesPendingChanges()
+        {
+            var loop = new SimulationLoop();
+            var added = new RecordingTickable();
+            var thrower = new RecordingTickable();
+            thrower.OnTick = _ =>
+            {
+                loop.Register(added);
+                throw new InvalidOperationException("boom");
+            };
+            loop.Register(thrower);
+
+            Assert.Throws<InvalidOperationException>(() => loop.Tick(0.5f));
+            loop.Unregister(thrower);
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(1, added.ReceivedDeltaTimes.Count);
+        }
     }
 }

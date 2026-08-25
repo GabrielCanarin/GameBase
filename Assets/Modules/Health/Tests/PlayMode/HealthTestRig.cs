@@ -1,5 +1,5 @@
-using System.Reflection;
 using GameBase.Core;
+using GameBase.TestUtilities;
 using UnityEngine;
 
 namespace GameBase.Modules.Health.Tests
@@ -13,18 +13,21 @@ namespace GameBase.Modules.Health.Tests
         public HealthComponent Component { get; }
         public HealthDefinition Definition { get; }
 
-        public HealthTestRig(float maxHealth, float regenPerSecond)
+        public HealthTestRig(float maxHealth, float regenPerSecond, bool withRunner = true)
         {
             Definition = ScriptableObject.CreateInstance<HealthDefinition>();
-            SetField(Definition, "maxHealth", maxHealth);
-            SetField(Definition, "regenPerSecond", regenPerSecond);
+            SerializedField.Set(Definition, "maxHealth", maxHealth);
+            SerializedField.Set(Definition, "regenPerSecond", regenPerSecond);
 
             Root = new GameObject("HealthTestRig");
             Root.SetActive(false);
-            Runner = Root.AddComponent<SimulationRunner>();
+            if (withRunner)
+            {
+                Runner = Root.AddComponent<SimulationRunner>();
+            }
             Component = Root.AddComponent<HealthComponent>();
-            SetField(Component, "definition", Definition);
-            SetField(Component, "runner", Runner);
+            SerializedField.Set(Component, "definition", Definition);
+            SerializedField.Set(Component, "runner", Runner);
         }
 
         public void Activate()
@@ -36,13 +39,6 @@ namespace GameBase.Modules.Health.Tests
         {
             Object.Destroy(Root);
             Object.Destroy(Definition);
-        }
-
-        public static void SetField(object target, string fieldName, object value)
-        {
-            target.GetType()
-                .GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(target, value);
         }
     }
 }

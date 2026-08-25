@@ -29,6 +29,16 @@ O script roda o Unity em batchmode, espera, parseia o XML NUnit e imprime resumo
 | `TestResults/<Platform>.xml` | Resultado NUnit completo |
 | `Logs/tests-<Platform>.log` | Log do Unity (consultar quando o erro é de compilação, não de teste) |
 
+### Antes de commitar: higiene de assets
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/check-metas.ps1
+```
+
+Confere que todo arquivo de `Assets/` tem `.meta`, que nenhum `.meta` ficou órfão e que nenhum binário (extensão LFS) está rastreado. Exit 0 = ok. Funciona com o editor aberto.
+
+A suíte EditMode também valida o conteúdo do `GameDatabase.asset` real (`Game.Tests.EditMode/ProjectDatabaseTests`): id fora do padrão ou Definition não coletada falham o teste, não o jogo.
+
 ### Problemas comuns
 
 - "Testes não aparecem/0 testes": asmdef de teste sem `UNITY_INCLUDE_TESTS` em defineConstraints, sem referência aos TestRunners, ou EditMode sem `includePlatforms: ["Editor"]` — modelos corretos em `.claude/rules/testes.md`.

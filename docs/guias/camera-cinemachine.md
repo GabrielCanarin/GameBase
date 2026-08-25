@@ -1,6 +1,6 @@
 # Guia: Câmera com Cinemachine
 
-O template usa **Cinemachine 3** (`com.unity.cinemachine`) para toda câmera de gameplay. Câmera é **camada de View** (pilar 4): a simulação nunca sabe que câmera existe.
+O template usa **Cinemachine 3** (`com.unity.cinemachine`) para toda câmera de gameplay. Câmera é **camada de View** (pilar 2): a simulação nunca sabe que câmera existe.
 
 ## Atenção: Cinemachine 3, não 2
 

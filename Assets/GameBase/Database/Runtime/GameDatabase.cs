@@ -25,7 +25,7 @@ namespace GameBase.Database
                     $"GameDatabase '{name}' is invalid:\n" + string.Join("\n", errors));
             }
 
-            definitionsById = new Dictionary<string, Definition>(StringComparer.OrdinalIgnoreCase);
+            definitionsById = new Dictionary<string, Definition>(definitions.Count, StringComparer.OrdinalIgnoreCase);
             foreach (var definition in definitions)
             {
                 definitionsById.Add(definition.Id, definition);
@@ -34,14 +34,20 @@ namespace GameBase.Database
 
         public T Get<T>(string id) where T : Definition
         {
-            if (!TryGet<T>(id, out var definition))
+            if (TryGet<T>(id, out var definition))
             {
-                throw new KeyNotFoundException(
-                    $"No {typeof(T).Name} with id '{id}' in GameDatabase '{name}'. " +
-                    "Check the asset id and whether it was collected into the definitions list.");
+                return definition;
             }
 
-            return definition;
+            if (definitionsById.TryGetValue(id, out var otherType))
+            {
+                throw new InvalidCastException(
+                    $"Definition '{id}' in GameDatabase '{name}' is a {otherType.GetType().Name}, not a {typeof(T).Name}.");
+            }
+
+            throw new KeyNotFoundException(
+                $"No {typeof(T).Name} with id '{id}' in GameDatabase '{name}'. " +
+                "Check the asset id and whether it was collected into the definitions list.");
         }
 
         public bool TryGet<T>(string id, out T definition) where T : Definition

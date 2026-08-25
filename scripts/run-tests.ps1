@@ -1,6 +1,6 @@
 # Roda a suite de testes do projeto via Unity CLI (batchmode) e imprime o resumo no stdout.
 # Uso: powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 [-Platform EditMode|PlayMode|All] [-Filter <nome>]
-# Requisitos: editor Unity FECHADO (o Library e travado por instancia unica).
+# Requisitos: editor Unity FECHADO neste projeto (o Library e travado por instancia unica).
 # Exit code: 0 = tudo verde; 1 = falha (testes vermelhos ou erro de execucao).
 
 param(
@@ -22,12 +22,21 @@ if (-not (Test-Path $UnityPath)) {
     exit 1
 }
 
+# Detecta o editor aberto NESTE projeto (pela linha de comando do processo), nao qualquer Unity.
+$unityProcesses = @(Get-CimInstance Win32_Process -Filter "Name = 'Unity.exe'" -ErrorAction SilentlyContinue)
+$normalizedProject = $projectPath.ToLowerInvariant().TrimEnd("\")
+$thisProjectOpen = $unityProcesses | Where-Object {
+    $_.CommandLine -and ($_.CommandLine -replace "/", "\").ToLowerInvariant().Contains($normalizedProject)
+}
+if ($thisProjectOpen) {
+    Write-Host "ERRO: o editor Unity esta ABERTO com este projeto. Feche o editor e rode novamente." -ForegroundColor Red
+    exit 1
+}
+
 $lockfile = Join-Path $projectPath "Temp\UnityLockfile"
 if (Test-Path $lockfile) {
-    $editorOpen = $null -ne (Get-Process Unity -ErrorAction SilentlyContinue)
-    if ($editorOpen) {
-        Write-Host "ERRO: o editor Unity esta ABERTO com este projeto. Feche o editor e rode novamente." -ForegroundColor Red
-        exit 1
+    if ($unityProcesses.Count -gt 0) {
+        Write-Host "AVISO: ha outro Unity aberto (outro projeto); o lockfile deste projeto parece obsoleto e sera removido." -ForegroundColor Yellow
     }
     Remove-Item $lockfile -Force
 }
@@ -47,7 +56,7 @@ foreach ($p in $platforms) {
     $logFile = Join-Path $logsDir "tests-$p.log"
     if (Test-Path $resultsFile) { Remove-Item $resultsFile -Force }
 
-    $args = @(
+    $unityArgs = @(
         "-batchmode",
         "-projectPath", $projectPath,
         "-runTests",
@@ -55,11 +64,11 @@ foreach ($p in $platforms) {
         "-testResults", $resultsFile,
         "-logFile", $logFile
     )
-    if ($Filter -ne "") { $args += @("-testFilter", $Filter) }
+    if ($Filter -ne "") { $unityArgs += @("-testFilter", $Filter) }
 
     Write-Host ""
     Write-Host "=== $p ===" -ForegroundColor Cyan
-    $proc = Start-Process -FilePath $UnityPath -ArgumentList $args -PassThru -NoNewWindow -Wait
+    $proc = Start-Process -FilePath $UnityPath -ArgumentList $unityArgs -PassThru -NoNewWindow -Wait
     $exitCode = $proc.ExitCode
 
     if (-not (Test-Path $resultsFile)) {

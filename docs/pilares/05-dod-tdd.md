@@ -15,7 +15,7 @@ Os dois lados do mesmo princípio — **separar o que muda do que executa**:
 
 Ciclo completo de uma feature:
 
-1. **Dado primeiro**: campos e unidades na `Definition` (pilar 2).
+1. **Dado primeiro**: campos e unidades na `Definition` (pilar 1).
 2. **Um teste vermelho** em EditMode descrevendo o próximo comportamento.
 3. **Verde mínimo**, sem antecipar o futuro.
 4. **Refatorar no verde.**
@@ -34,7 +34,7 @@ Test doubles: manuais e pequenos (`ManualClock`, `RecordingTickable`) — sem li
 
 ## Exemplo no repo
 
-Ordem real de construção do módulo Health: `HealthDefinition` (dados) → `HealthTests` caso a caso → `Health` crescendo teste a teste → `HealthComponent`/`HealthBarView` com 4 testes PlayMode. ~20 testes de regra, 4 de integração.
+Ordem real de construção do módulo Health: `HealthDefinition` (dados) → `HealthTests` caso a caso → `Health` crescendo teste a teste → `HealthComponent`/`HealthBarView` com 7 testes PlayMode. ~20 testes de regra, 7 de integração.
 
 ## Erros comuns
 

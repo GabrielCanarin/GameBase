@@ -14,7 +14,7 @@ paths:
 - **EditMode por padrão** (lógica pura e SOs); **PlayMode só** quando precisa de GameObject/ciclo de frame (`[UnityTest]` + `yield return null`).
 - SO em teste: `ScriptableObject.CreateInstance<T>()` no `[SetUp]` e `Object.DestroyImmediate` no `[TearDown]` (EditMode) / `Object.Destroy` (PlayMode).
 - Test doubles **manuais** (ex.: `ManualClock`, `RecordingTickable` interno ao teste) — sem lib de mock.
-- Campo serializado privado em teste: injete por reflexão (veja `HealthTestRig` em `Assets/Modules/Health/Tests/PlayMode/`). Para componentes, crie o GameObject **inativo**, injete, depois `SetActive(true)`.
+- Campo serializado privado em teste: `SerializedField.Set(alvo, "nomeDoCampo", valor)` de `GameBase.TestUtilities` (referencie o asmdef no asmdef de teste; exemplo vivo: `HealthTestRig` em `Assets/Modules/Health/Tests/PlayMode/`). Para componentes, crie o GameObject **inativo**, injete, depois `SetActive(true)`.
 - Tempo em teste: nunca espere frames para lógica pura — chame `Tick(0.5f)` com deltaTime manual.
 
 ## Exemplo canônico
@@ -40,7 +40,7 @@ EditMode (`<Alvo>.Tests.EditMode.asmdef`):
 {
   "name": "<Alvo>.Tests.EditMode",
   "rootNamespace": "<Alvo>.Tests",
-  "references": ["<Alvo>", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["<Alvo>", "GameBase.TestUtilities", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

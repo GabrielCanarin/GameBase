@@ -56,7 +56,7 @@ Regras: Core e Database não dependem de nada; módulo depende só de Core/Datab
 
 ## Pegadinhas do ambiente
 
-- **Metas**: todo arquivo de `Assets/` tem `.meta` com GUID; commitar sem meta ou recriar asset quebra referências. `scripts/new-metas.ps1` gera os que faltam.
+- **Metas**: todo arquivo de `Assets/` tem `.meta` com GUID; commitar sem meta ou recriar asset quebra referências. `scripts/new-metas.ps1` gera os que faltam; `scripts/check-metas.ps1` confere antes do commit.
 - **SO em play mode (editor)**: mudanças em SO persistem no asset — por isso Definition é somente leitura e estado vive na simulação.
 - **Testes por CLI**: exigem editor fechado; `-runTests` é incompatível com `-quit` (ver `docs/guias/rodando-testes.md`).
 - **C# 9**: Unity 6 não aceita file-scoped namespace/`required`.

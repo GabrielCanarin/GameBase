@@ -1,4 +1,4 @@
-# Pilar 4 — Simulation & View
+# Pilar 2 — Simulation & View
 
 ## Problema
 

@@ -11,7 +11,7 @@ paths:
 - Um único H1 por arquivo (o título). Hierarquia sem pular níveis.
 - Parágrafos curtos; frases completas; sem emojis.
 - Blocos de código sempre com linguagem (` ```csharp `, ` ```powershell `, ` ```json `).
-- Links **relativos** para arquivos do repo (ex.: `docs/pilares/02-game-database.md`); caminhos citados devem existir.
+- Links **relativos** para arquivos do repo (ex.: `docs/pilares/01-game-database.md`); caminhos citados devem existir.
 - Tabelas para fatos enumeráveis (API, campos, mapa de pastas); prosa para explicação.
 
 ## Estruturas fixas

@@ -1,3 +1,4 @@
+using System.IO;
 using GameBase.Core;
 using GameBase.Database;
 using GameBase.Database.Editor;
@@ -22,14 +23,23 @@ namespace Game.Editor
             var database = AssetDatabase.LoadAssetAtPath<GameDatabase>(DatabasePath);
             if (database == null)
             {
+                EnsureFolder(DatabasePath);
                 database = ScriptableObject.CreateInstance<GameDatabase>();
                 AssetDatabase.CreateAsset(database, DatabasePath);
             }
 
             if (AssetDatabase.LoadAssetAtPath<HealthDefinition>(HealthDummyPath) == null)
             {
+                EnsureFolder(HealthDummyPath);
                 var dummy = ScriptableObject.CreateInstance<HealthDefinition>();
                 AssetDatabase.CreateAsset(dummy, HealthDummyPath);
+
+                var serialized = new SerializedObject(dummy);
+                serialized.FindProperty("id").stringValue = "health.dummy";
+                serialized.FindProperty("maxHealth").floatValue = 100f;
+                serialized.FindProperty("regenPerSecond").floatValue = 5f;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(dummy);
             }
 
             var count = DefinitionCollector.Collect(database);
@@ -76,6 +86,16 @@ namespace Game.Editor
             if (Application.isBatchMode)
             {
                 EditorApplication.Exit(0);
+            }
+        }
+
+        private static void EnsureFolder(string assetPath)
+        {
+            var folder = Path.GetDirectoryName(assetPath);
+            if (!Directory.Exists(folder))
+            {
+                Directory.CreateDirectory(folder);
+                AssetDatabase.Refresh();
             }
         }
     }

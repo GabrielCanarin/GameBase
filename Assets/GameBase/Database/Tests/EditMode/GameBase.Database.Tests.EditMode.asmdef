@@ -2,6 +2,7 @@
   "name": "GameBase.Database.Tests.EditMode",
   "rootNamespace": "GameBase.Database.Tests",
   "references": [
+    "GameBase.TestUtilities",
     "GameBase.Database",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"

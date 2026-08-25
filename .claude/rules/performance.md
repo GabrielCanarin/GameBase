@@ -16,7 +16,7 @@ Limpo E leve — as duas coisas, sempre. O jogo não pode pesar por culpa do có
 ## Em hot path: ZERO alocação por frame
 
 - **Sem LINQ** (`Where`, `Select`, `Any`, `ToList`...) — cada chamada aloca. Use `for`/`foreach` sobre `List<T>`.
-- **Sem `new`** de coleção, array ou objeto por frame — crie uma vez, reuse (exemplo vivo: `tickBuffer` em `SimulationLoop.Tick`).
+- **Sem `new`** de coleção, array ou objeto por frame — crie uma vez, reuse (exemplo vivo: as listas `pendingAdd`/`pendingRemove` do `SimulationLoop`, criadas uma vez e reusadas).
 - **Sem closure que captura variável** em lambda por frame; assine eventos UMA vez (`OnEnable`), nunca por frame.
 - **Sem string** montada por frame (`$"..."`, concat, `ToString`) — formatação só em código frio ou quando o valor mudou.
 - **Sem boxing**: cuidado com genéricos sobre struct via interface e `object` em APIs.

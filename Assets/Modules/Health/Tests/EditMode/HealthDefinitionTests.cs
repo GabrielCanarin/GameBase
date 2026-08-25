@@ -1,4 +1,4 @@
-using System.Reflection;
+using GameBase.TestUtilities;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -12,21 +12,14 @@ namespace GameBase.Modules.Health.Tests
         public void SetUp()
         {
             definition = ScriptableObject.CreateInstance<HealthDefinition>();
-            SetField("maxHealth", 40f);
-            SetField("regenPerSecond", 2f);
+            SerializedField.Set(definition, "maxHealth", 40f);
+            SerializedField.Set(definition, "regenPerSecond", 2f);
         }
 
         [TearDown]
         public void TearDown()
         {
             Object.DestroyImmediate(definition);
-        }
-
-        private void SetField(string fieldName, object value)
-        {
-            typeof(HealthDefinition)
-                .GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(definition, value);
         }
 
         [Test]

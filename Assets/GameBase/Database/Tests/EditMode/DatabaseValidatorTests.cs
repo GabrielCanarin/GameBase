@@ -59,6 +59,20 @@ namespace GameBase.Database.Tests
             Assert.AreEqual(1, errors.Count);
         }
 
+        [TestCase("health")]
+        [TestCase("Health.Dummy")]
+        [TestCase("health dummy")]
+        [TestCase("health-dummy")]
+        public void Validate_WithUnconventionalId_ReportsErrorNamingTheId(string id)
+        {
+            var definitions = new List<Definition> { NewDefinition(id) };
+
+            var errors = DatabaseValidator.Validate(definitions);
+
+            Assert.AreEqual(1, errors.Count);
+            StringAssert.Contains(id, errors[0]);
+        }
+
         [Test]
         public void Validate_WithDuplicateIds_ReportsError()
         {
@@ -72,20 +86,6 @@ namespace GameBase.Database.Tests
 
             Assert.AreEqual(1, errors.Count);
             StringAssert.Contains("health.dummy", errors[0]);
-        }
-
-        [Test]
-        public void Validate_DuplicateIdsDifferentCase_ReportsError()
-        {
-            var definitions = new List<Definition>
-            {
-                NewDefinition("health.dummy"),
-                NewDefinition("Health.Dummy")
-            };
-
-            var errors = DatabaseValidator.Validate(definitions);
-
-            Assert.AreEqual(1, errors.Count);
         }
     }
 }

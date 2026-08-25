@@ -11,7 +11,8 @@ Aplica-se a qualquer classe que herde de `MonoBehaviour`.
 
 - MonoBehaviour é **adapter ou view FINO**: zero regra de jogo. A lógica vive em uma classe de simulação C# pura que ele cria/possui (padrão Humble Object).
 - Dois papéis permitidos, seguindo o módulo Health:
-  - **`<X>Component`** (adapter): cria a simulação a partir da `<X>Definition` no `Awake`, registra no `SimulationRunner` em `OnEnable`, desregistra em `OnDisable`.
+  - **`<X>Component`** (adapter): cria a simulação a partir da `<X>Definition` no **primeiro acesso** à propriedade (e no `Awake`), registra no `SimulationRunner` em `OnEnable`, desregistra em `OnDisable`. Criação preguiçosa porque a Unity não garante a ordem de `Awake` entre GameObjects: uma view em outro objeto pode assinar no seu `OnEnable` antes do `Awake` do component.
+- Referência serializada obrigatória ausente = **falhe alto no `Awake`** com mensagem que diz o objeto e o campo (`throw new InvalidOperationException(...)`); referência opcional ausente que muda o comportamento = `Debug.LogWarning`. Nunca `NullReferenceException` genérica, nunca silêncio.
   - **`<X>View`** (apresentação): assina eventos C# da simulação em `OnEnable`, desassina em `OnDisable`, só mexe em visual (transform, material, UI).
 - Campos serializados: `[SerializeField] private` + propriedade pública somente leitura se precisar expor.
 - **Todo `+=` em `OnEnable` tem seu `-=` em `OnDisable`.** Sem exceção.
@@ -31,11 +32,20 @@ namespace GameBase.Modules.Health
         [SerializeField] private HealthDefinition definition;
         [SerializeField] private SimulationRunner runner;
 
-        public Health Health { get; private set; }
+        private Health health;
+
+        public Health Health
+        {
+            get
+            {
+                EnsureCreated();
+                return health;
+            }
+        }
 
         private void Awake()
         {
-            Health = definition.Create();
+            EnsureCreated();
         }
 
         private void OnEnable()
@@ -52,6 +62,22 @@ namespace GameBase.Modules.Health
             {
                 runner.Loop.Unregister(Health);
             }
+        }
+
+        private void EnsureCreated()
+        {
+            if (health != null)
+            {
+                return;
+            }
+
+            if (definition == null)
+            {
+                throw new InvalidOperationException(
+                    $"HealthComponent on '{name}' has no HealthDefinition assigned. Assign one in the Inspector.");
+            }
+
+            health = definition.Create();
         }
     }
 }

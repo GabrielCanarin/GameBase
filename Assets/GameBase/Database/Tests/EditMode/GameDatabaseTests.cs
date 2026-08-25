@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using GameBase.TestUtilities;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -14,8 +14,7 @@ namespace GameBase.Database.Tests
         {
             var database = ScriptableObject.CreateInstance<GameDatabase>();
             created.Add(database);
-            var listField = typeof(GameDatabase).GetField("definitions", BindingFlags.Instance | BindingFlags.NonPublic);
-            listField.SetValue(database, new List<Definition>(definitions));
+            SerializedField.Set(database, "definitions", new List<Definition>(definitions));
             return database;
         }
 
@@ -78,6 +77,20 @@ namespace GameBase.Database.Tests
                 () => database.Get<TestDefinition>("health.missing"));
 
             StringAssert.Contains("health.missing", exception.Message);
+        }
+
+        [Test]
+        public void Get_WithWrongType_ThrowsNamingActualType()
+        {
+            var other = AnotherTestDefinition.Create("item.sword");
+            created.Add(other);
+            var database = NewDatabase(other);
+            database.Initialize();
+
+            var exception = Assert.Throws<InvalidCastException>(
+                () => database.Get<TestDefinition>("item.sword"));
+
+            StringAssert.Contains("AnotherTestDefinition", exception.Message);
         }
 
         [Test]

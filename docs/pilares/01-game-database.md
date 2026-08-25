@@ -1,4 +1,4 @@
-# Pilar 2 — Game Database: ALWAYS START WITH THE DATA
+# Pilar 1 — Game Database: ALWAYS START WITH THE DATA
 
 ## Problema
 

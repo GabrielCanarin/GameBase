@@ -39,7 +39,7 @@ git config merge.unityyamlmerge.driver "\"C:/Program Files/Unity/Hub/Editor/6000
 | `Assets/_Project/` | O jogo: cenas, settings, dados, composição |
 | `docs/` | Arquitetura, pilares e guias |
 | `.claude/` | Rules por tipo de arquivo, commands e permissões do assistente |
-| `scripts/` | `run-tests.ps1`, `new-metas.ps1` |
+| `scripts/` | `run-tests.ps1` (suíte via CLI), `new-metas.ps1` (gera `.meta`), `check-metas.ps1` (confere metas e binários) |
 
 ## Desenvolvendo com Claude Code
 

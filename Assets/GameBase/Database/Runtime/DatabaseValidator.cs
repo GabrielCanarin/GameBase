@@ -21,7 +21,13 @@ namespace GameBase.Database
 
                 if (string.IsNullOrWhiteSpace(definition.Id))
                 {
-                    errors.Add($"'{definition.name}' has an empty id.");
+                    errors.Add($"'{definition.name}' has an empty id. Set it to {DefinitionId.Format}.");
+                    continue;
+                }
+
+                if (!DefinitionId.IsValid(definition.Id))
+                {
+                    errors.Add($"'{definition.name}' has id '{definition.Id}', which does not follow {DefinitionId.Format}.");
                     continue;
                 }
 

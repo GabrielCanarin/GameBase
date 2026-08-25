@@ -15,7 +15,7 @@ paths:
 
 - `[CreateAssetMenu(menuName = "GameBase/<Categoria>/<Tipo>", fileName = "New<Tipo>")]`.
 - `OnValidate` para defaults e sanidade (`[Min]` nos campos numéricos). Ao herdar de `Definition`, sobrescreva `OnValidate` como `protected override` chamando `base.OnValidate()`.
-- Todo Definition novo: id no padrão `modulo.nome_snake`, asset em `Assets/_Project/Data/Definitions/<Modulo>/`, registrado no `GameDatabase.asset` (botão **Collect All Definitions** ou `/novo-dado`).
+- Todo Definition novo: id no padrão `modulo.nome_snake` (o id NÃO é gerado automaticamente; o validador rejeita qualquer outro formato — ver `DefinitionId`), asset em `Assets/_Project/Data/Definitions/<Modulo>/`, registrado no `GameDatabase.asset` (botão **Collect All Definitions** ou `/novo-dado`).
 
 ## Exemplo canônico
 

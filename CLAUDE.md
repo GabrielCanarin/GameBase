@@ -4,10 +4,10 @@ Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento 
 
 ## Os 6 pilares
 
-1. **Game Database — ALWAYS START WITH THE DATA**: valor de gameplay nunca é hardcoded; vive em uma `Definition` (ScriptableObject) registrada no `GameDatabase.asset`. → `docs/pilares/02-game-database.md`
-2. **Simulation & View**: regra de jogo vive em classe C# pura (testável sem editor); MonoBehaviour é adapter/view fino. → `docs/pilares/04-simulation-view.md`
+1. **Game Database — ALWAYS START WITH THE DATA**: valor de gameplay nunca é hardcoded; vive em uma `Definition` (ScriptableObject) registrada no `GameDatabase.asset`. → `docs/pilares/01-game-database.md`
+2. **Simulation & View**: regra de jogo vive em classe C# pura (testável sem editor); MonoBehaviour é adapter/view fino. → `docs/pilares/02-simulation-view.md`
 3. **Dealing With Time**: simulação nunca lê `Time.deltaTime` direto; recebe `deltaTime` via `ITickable.Tick` do `SimulationLoop` (pause/timescale/determinismo). → `docs/pilares/03-dealing-with-time.md`
-4. **Reusable Systems & Glue**: mecânicas viram módulos independentes em `Assets/Modules/`; glue desacoplada usa event channels. → `docs/pilares/01-reusable-systems.md`
+4. **Reusable Systems & Glue**: mecânicas viram módulos independentes em `Assets/Modules/`; glue desacoplada usa event channels. → `docs/pilares/04-reusable-systems.md`
 5. **DOD + TDD**: dados separados de lógica; lógica de simulação NUNCA nasce sem um teste vermelho antes. → `docs/pilares/05-dod-tdd.md`
 6. **Performance by Default**: limpo E leve — zero alocação por frame em hot path, referências cacheadas, pooling; otimização além disso só com Profiler. → `docs/pilares/06-performance.md`
 
@@ -16,14 +16,15 @@ Template base (Unity 6000.5.7f1, URP, 3D) para derivar jogos. O desenvolvimento 
 | Caminho | Propósito |
 |---|---|
 | `Assets/GameBase/Core/` | Núcleo reutilizável: `SimulationLoop`, `ITickable`, `IClock`, event channels |
-| `Assets/GameBase/Database/` | `GameDatabase`, `Definition`, validação e tooling de editor |
+| `Assets/GameBase/Database/` | `GameDatabase`, `Definition`, `DefinitionId` (formato do id), validação e tooling de editor |
+| `Assets/GameBase/TestUtilities/` | `SerializedField.Set` — injeta campos `[SerializeField]` em testes; só asmdefs de teste referenciam |
 | `Assets/Modules/<Nome>/` | Um módulo de mecânica por pasta (Runtime + Tests + README). **Health é a referência viva** |
 | `Assets/_Project/` | Específico do jogo derivado: cenas, settings, dados (`Data/`), scripts de composição |
 | `Assets/_Project/Data/` | `GameDatabase.asset` + instâncias de Definition por módulo |
 | `.claude/rules/` | Padrão de escrita por tipo de arquivo (carregadas automaticamente por glob) |
 | `.claude/commands/` | Fluxos: `/tdd`, `/novo-modulo`, `/novo-dado`, `/rodar-testes`, `/publicar-modulo` |
 | `docs/` | Arquitetura, pilares e guias |
-| `scripts/` | `run-tests.ps1` (testes via CLI) e `new-metas.ps1` (gera .meta com editor aberto) |
+| `scripts/` | `run-tests.ps1` (testes via CLI), `new-metas.ps1` (gera .meta que faltam) e `check-metas.ps1` (confere metas/binários antes do commit) |
 
 ## Regra de ouro
 
@@ -55,7 +56,8 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 - Input: sempre o **Input System** (`.inputactions` em `_Project/Input/`; rule `input-actions.md`). Câmera: sempre **Cinemachine 3** (`Unity.Cinemachine`, controle por `Priority`; guia em `docs/guias/camera-cinemachine.md`).
 - Namespace = nome do asmdef. IDs de Definition: `modulo.nome_snake` (ex.: `health.dummy`).
 - Comentário só quando necessário: no máximo 1–3 linhas no topo do arquivo; nada linha a linha.
-- Arquivo criado fora do editor precisa de `.meta` antes do commit: rode `scripts/new-metas.ps1` (editor aberto) ou uma passada batch do Unity (editor fechado).
+- Arquivo criado fora do editor precisa de `.meta` antes do commit: rode `scripts/new-metas.ps1` (funciona com editor aberto ou fechado). Antes de commitar, `scripts/check-metas.ps1` precisa passar (exit 0).
+- Referência serializada obrigatória ausente: falhe alto no `Awake` com mensagem que nomeia objeto e campo (ver `HealthComponent`). Ids de Definition são validados por `DefinitionId` — a suíte `Game.Tests.EditMode` valida o `GameDatabase.asset` real.
 
 ## Proibições
 

@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
+using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace GameBase.Modules.Health.Tests
@@ -25,6 +27,28 @@ namespace GameBase.Modules.Health.Tests
 
             Assert.IsNotNull(rig.Component.Health);
             Assert.AreEqual(40f, rig.Component.Health.Max);
+        }
+
+        [UnityTest]
+        public IEnumerator Health_AccessedBeforeAwake_ReturnsSameInstanceAfterAwake()
+        {
+            rig = new HealthTestRig(40f, 0f);
+            var beforeAwake = rig.Component.Health;
+
+            rig.Activate();
+            yield return null;
+
+            Assert.AreSame(beforeAwake, rig.Component.Health);
+        }
+
+        [UnityTest]
+        public IEnumerator Awake_WithRegenAndNoRunner_LogsWarning()
+        {
+            rig = new HealthTestRig(100f, 5f, withRunner: false);
+            LogAssert.Expect(LogType.Warning, new Regex("no SimulationRunner assigned"));
+
+            rig.Activate();
+            yield return null;
         }
 
         [UnityTest]

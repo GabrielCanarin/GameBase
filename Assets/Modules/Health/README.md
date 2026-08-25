@@ -8,7 +8,7 @@ Sistema de vida reutilizável: dano, cura, morte e regeneração ao longo do tem
 |---|---|
 | `Health` | Simulação pura (C# sem UnityEngine). Todo o estado e as regras vivem aqui. Testada em EditMode. |
 | `HealthDefinition` | Dado estático (`Definition` do GameDatabase): vida máxima e regeneração. Fábrica da simulação via `Create()`. |
-| `HealthComponent` | Adapter fino (MonoBehaviour): cria a simulação no `Awake` e a registra no `SimulationRunner` enquanto ativo. |
+| `HealthComponent` | Adapter fino (MonoBehaviour): cria a simulação no primeiro acesso a `Health` (ou no `Awake`) e a registra no `SimulationRunner` enquanto ativo. Expõe `TakeDamage`/`Heal`. |
 | `HealthBarView` | View: assina `Health.Changed` e escala um transform de preenchimento. Nenhuma regra de jogo. |
 
 Fluxo: `HealthDefinition` (dado) → `Health` (simulação) → eventos C# → `HealthBarView` (apresentação).

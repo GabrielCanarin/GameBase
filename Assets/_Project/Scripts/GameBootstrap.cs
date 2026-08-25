@@ -1,3 +1,4 @@
+using System;
 using GameBase.Core;
 using GameBase.Database;
 using UnityEngine;
@@ -17,6 +18,17 @@ namespace Game
 
         private void Awake()
         {
+            if (database == null)
+            {
+                throw new InvalidOperationException(
+                    $"GameBootstrap on '{name}' has no GameDatabase assigned. Assign Assets/_Project/Data/GameDatabase.asset in the Inspector.");
+            }
+
+            if (simulationRunner == null)
+            {
+                Debug.LogWarning($"GameBootstrap on '{name}' has no SimulationRunner assigned: nothing will tick.", this);
+            }
+
             database.Initialize();
         }
     }

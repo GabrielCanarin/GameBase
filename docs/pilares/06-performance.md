@@ -16,13 +16,13 @@ A arquitetura dos outros pilares já trabalha a favor: simulação pura é barat
 ## Como aplicar
 
 - Ao escrever qualquer `Tick`/`Update`/handler frequente, pergunte: "isso aloca? isso poderia rodar menos vezes?" — antes de commitar, não depois do stutter.
-- Coleção iterada por frame: criada uma vez, reusada (padrão `tickBuffer`).
+- Coleção iterada por frame: criada uma vez, reusada (padrão das listas pendentes do `SimulationLoop`).
 - Inimigos/projéteis/efeitos que nascem e morrem toda hora: `ObjectPool<T>` desde o primeiro dia — trocar `Instantiate` por pool depois é refatoração chata.
 - Suspeita de peso: Unity Profiler primeiro (CPU e GC Alloc por frame), Memory Profiler para RAM. Otimize o que aparece no topo, não o que parece lento.
 
 ## Exemplo no repo
 
-`SimulationLoop.Tick` reusa `tickBuffer` entre frames em vez de copiar a lista com LINQ/`ToArray` — zero alocação por tick, com a mesma legibilidade. `HealthBarView` só recalcula escala quando `Changed` dispara; nenhum polling.
+`SimulationLoop.Tick` itera a lista de tickables direto e guarda registros/remoções feitos durante o tick em duas listas pré-alocadas — zero alocação por tick e custo linear, com a mesma legibilidade. `HealthBarView` só recalcula escala quando `Changed` dispara; nenhum polling.
 
 ## Erros comuns
 

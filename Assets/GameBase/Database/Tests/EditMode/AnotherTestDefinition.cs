@@ -1,4 +1,4 @@
-using System.Reflection;
+using GameBase.TestUtilities;
 using UnityEngine;
 
 namespace GameBase.Database.Tests
@@ -10,8 +10,7 @@ namespace GameBase.Database.Tests
         {
             var definition = ScriptableObject.CreateInstance<AnotherTestDefinition>();
             definition.name = "AnotherTestDefinition";
-            var idField = typeof(Definition).GetField("id", BindingFlags.Instance | BindingFlags.NonPublic);
-            idField.SetValue(definition, id);
+            SerializedField.Set(definition, "id", id);
             return definition;
         }
     }

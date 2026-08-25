@@ -16,7 +16,7 @@ Passos (siga `.claude/rules/modulos.md`; o Health é a referência viva):
 2. Crie `README.md` com as 9 seções obrigatórias (ordem em `.claude/rules/modulos.md`), preenchendo o que já se sabe e marcando o resto com `TODO`.
 3. Pergunte ao usuário quais são os primeiros comportamentos da mecânica, se ainda não estiverem claros.
 4. Desenvolva via fluxo `/tdd`: `$ARGUMENTS Definition` (dados primeiro) → classe de simulação `$ARGUMENTS` com o primeiro teste vermelho → verde → siga.
-5. Gere os `.meta`: `powershell -ExecutionPolicy Bypass -File scripts/new-metas.ps1`
+5. Gere os `.meta` (`powershell -ExecutionPolicy Bypass -File scripts/new-metas.ps1`) e confira com `scripts/check-metas.ps1`.
 6. Rode a suíte: `scripts/run-tests.ps1 -Platform All`.
 
 Checklist final antes de commitar:

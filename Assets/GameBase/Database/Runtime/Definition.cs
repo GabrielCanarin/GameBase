@@ -12,9 +12,9 @@ namespace GameBase.Database
 
         protected virtual void OnValidate()
         {
-            if (string.IsNullOrWhiteSpace(id))
+            if (!string.IsNullOrEmpty(id) && !DefinitionId.IsValid(id))
             {
-                id = name.ToLowerInvariant().Replace(" ", "_");
+                Debug.LogWarning($"Definition '{name}' has id '{id}', which does not follow {DefinitionId.Format}.", this);
             }
         }
     }
