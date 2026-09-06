@@ -49,12 +49,13 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform All   #
 - Exige o **editor Unity fechado** (o script detecta e avisa). Exit 0 = verde.
 - Caminho do Unity: `UNITY_PATH` ou o padrão `C:\Program Files\Unity\Hub\Editor\6000.5.7f1\Editor\Unity.exe`.
 - Falha de teste NUNCA se resolve enfraquecendo a asserção.
+- Detalhes e troubleshooting: `docs/guias/rodando-testes.md`.
 
 ## Convenções rápidas
 
 - Código C#, nomes e comentários em **inglês**; docs/rules/commits em **PT-BR**.
 - Input: sempre o **Input System** (`.inputactions` em `_Project/Input/`; rule `input-actions.md`). Câmera: sempre **Cinemachine 3** (`Unity.Cinemachine`, controle por `Priority`; guia em `docs/guias/camera-cinemachine.md`).
-- Namespace = nome do asmdef. IDs de Definition: `modulo.nome_snake` (ex.: `health.dummy`).
+- Namespace = nome do asmdef (exceção: asmdefs de teste usam rootNamespace `<Alvo>.Tests`). IDs de Definition: `modulo.nome_snake` (ex.: `health.dummy`). Como modelar Definitions sem duplicação: `docs/guias/modelagem-de-dados.md`.
 - Comentário só quando necessário: no máximo 1–3 linhas no topo do arquivo; nada linha a linha.
 - Arquivo criado fora do editor precisa de `.meta` antes do commit: rode `scripts/new-metas.ps1` (funciona com editor aberto ou fechado). Antes de commitar, `scripts/check-metas.ps1` precisa passar (exit 0).
 - Referência serializada obrigatória ausente: falhe alto no `Awake` com mensagem que nomeia objeto e campo (ver `HealthComponent`). Ids de Definition são validados por `DefinitionId` — a suíte `Game.Tests.EditMode` valida o `GameDatabase.asset` real.

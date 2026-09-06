@@ -16,7 +16,7 @@ Todo valor de gameplay vive em uma **`Definition`** (ScriptableObject) registrad
 
 ## Como aplicar
 
-1. Feature nova → primeiro pergunte "quais números/configurações isso tem?" → crie/estenda a `<X>Definition`.
+1. Feature nova → primeiro pergunte "quais números/configurações isso tem?" → crie/estenda a `<X>Definition`. Como desenhar campos e relações sem duplicação (a "modelagem das tabelas"): `docs/guias/modelagem-de-dados.md`.
 2. Instâncias: `/novo-dado <Tipo> <nome>` → `.asset` em `_Project/Data/Definitions/<Modulo>/` → coletar no database.
 3. Código consome via referência serializada no Inspector (caminho primário) ou `database.Get<XDefinition>("modulo.id")` (lookup dinâmico: saves, spawn por id, debug).
 4. A simulação recebe valores primitivos no construtor (via `Create()`) — não segura o SO.

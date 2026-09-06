@@ -46,7 +46,7 @@ Regras: Core e Database não dependem de nada; módulo depende só de Core/Datab
 | Formato de id | `string` `modulo.nome_snake` | Legível, estável para saves, sem recompilar (enum) nem ilegível (GUID) |
 | Eventos | `Action<T>` na simulação; event channel SO só sem referência natural | Testável e rastreável; channel global vira spaghetti invisível |
 | View ↔ simulação | Humble Object (Component cria e possui a simulação) | Idiomático Unity + TDD real sem framework |
-| Database | ScriptableObjects | Inspector, versionável, sem parsing em runtime |
+| Database | ScriptableObjects | Inspector, versionável, sem parsing em runtime; modelagem em `docs/guias/modelagem-de-dados.md` |
 | asmdef | Referência por nome, nunca GUID | IA/humano editam como texto simples |
 | DI | Composition root manual (`GameBootstrap`) | Sem framework: menos magia, mais rastreável |
 | Cenas/prefabs | Nunca editados textualmente | Grafo de fileIDs frágil; ver rule cenas-e-prefabs |

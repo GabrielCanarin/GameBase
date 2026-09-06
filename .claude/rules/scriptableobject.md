@@ -17,6 +17,17 @@ paths:
 - `OnValidate` para defaults e sanidade (`[Min]` nos campos numéricos). Ao herdar de `Definition`, sobrescreva `OnValidate` como `protected override` chamando `base.OnValidate()`.
 - Todo Definition novo: id no padrão `modulo.nome_snake` (o id NÃO é gerado automaticamente; o validador rejeita qualquer outro formato — ver `DefinitionId`), asset em `Assets/_Project/Data/Definitions/<Modulo>/`, registrado no `GameDatabase.asset` (botão **Collect All Definitions** ou `/novo-dado`).
 
+## Modelagem (o desenho da "tabela")
+
+Guia completo com a analogia de banco relacional: `docs/guias/modelagem-de-dados.md`. O essencial:
+
+- **Um fato vive em UM lugar**: valor que dois tipos precisam = extrair Definition própria e referenciar, nunca duplicar o campo.
+- **Relação fixa = referência serializada tipada** (a "foreign key" com constraint); id em string só para lookup dinâmico (spawn por id, save, debug).
+- **Campo atômico com unidade no nome** (`regenPerSecond`, `cooldownSeconds`); nunca dois valores numa string.
+- **Nada derivável serializado**: o que dá para calcular de outros campos é propriedade/conta na simulação.
+- **Renomear campo serializado exige `[FormerlySerializedAs("nomeAntigo")]`** — sem ele o Unity zera o valor em todos os `.asset` existentes.
+- Variação de conteúdo = outro `.asset`; variação de estrutura = composição (referência); herança de Definition só quando o comportamento especializa.
+
 ## Exemplo canônico
 
 ```csharp
@@ -69,6 +80,8 @@ MonoBehaviour:
 ```
 
 3. Gere o `.meta` do asset (`scripts/new-metas.ps1`) e registre no `GameDatabase.asset`.
+
+Detalhe de serialização: o Unity grava um **espaço ao final** de `m_EditorClassIdentifier: ` (e de outros campos vazios). Copiar de um `.asset` existente preserva isso — mais um motivo para essa ser a via preferencial. O template acima **não** traz o espaço (markdown não preserva espaço no fim de linha de forma confiável): ao usá-lo, adicione o espaço no arquivo final, ou aceite um diff de uma linha no primeiro save do editor.
 
 ## Proibições
 
