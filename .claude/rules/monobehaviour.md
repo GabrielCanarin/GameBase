@@ -22,6 +22,7 @@ Aplica-se a qualquer classe que herde de `MonoBehaviour`.
 ## Exemplo canônico
 
 ```csharp
+using System;
 using GameBase.Core;
 using UnityEngine;
 

@@ -40,7 +40,7 @@ EditMode (`<Alvo>.Tests.EditMode.asmdef`):
 {
   "name": "<Alvo>.Tests.EditMode",
   "rootNamespace": "<Alvo>.Tests",
-  "references": ["<Alvo>", "GameBase.TestUtilities", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["<Alvo>", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
@@ -53,7 +53,7 @@ EditMode (`<Alvo>.Tests.EditMode.asmdef`):
 }
 ```
 
-PlayMode: idêntico, mas `"includePlatforms": []` e nome `.Tests.PlayMode`. Se os testes usam Core/Database, adicione-os às references.
+PlayMode: idêntico, mas `"includePlatforms": []` e nome `.Tests.PlayMode`. Adicione às references só o que os testes de fato usam: Core/Database se consumidos, e `GameBase.TestUtilities` **apenas** se usar `SerializedField.Set` — referência não usada é referência morta.
 
 ## Proibições
 

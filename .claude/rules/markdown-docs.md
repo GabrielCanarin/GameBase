@@ -11,14 +11,14 @@ paths:
 - Um único H1 por arquivo (o título). Hierarquia sem pular níveis.
 - Parágrafos curtos; frases completas; sem emojis.
 - Blocos de código sempre com linguagem (` ```csharp `, ` ```powershell `, ` ```json `).
-- Links **relativos** para arquivos do repo (ex.: `docs/pilares/01-game-database.md`); caminhos citados devem existir.
+- Referência a arquivo do repo: caminho **relativo** entre crases (ex.: `docs/pilares/01-game-database.md`) — padrão do repo; link markdown é opcional. Todo caminho citado deve existir.
 - Tabelas para fatos enumeráveis (API, campos, mapa de pastas); prosa para explicação.
 
 ## Estruturas fixas
 
 - **Doc de pilar** (`docs/pilares/*.md`): Problema → Solução no template → Como aplicar → Exemplo no repo → Erros comuns.
 - **README de módulo**: seções e ordem definidas em `.claude/rules/modulos.md`.
-- **Rules** (`.claude/rules/*.md`): frontmatter `paths` → Padrão obrigatório → Exemplo canônico → Proibições → Checklist.
+- **Rules** (`.claude/rules/*.md`): frontmatter `paths` (quando a rule é por tipo de arquivo); seções Padrão obrigatório → Exemplo canônico → Proibições → Checklist **quando fizerem sentido** — rule curta pode omitir seção vazia.
 
 ## Proibições
 

@@ -1,6 +1,6 @@
 namespace GameBase.Database
 {
-    // Id convention shared by the validator and the Definition inspector:
+    // Id convention shared by DatabaseValidator and Definition.OnValidate:
     // "module.name_snake" — lowercase letters, digits and underscores, exactly one dot.
     public static class DefinitionId
     {

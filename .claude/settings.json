@@ -3,6 +3,7 @@
     "allow": [
       "Bash(powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 *)",
       "Bash(powershell -ExecutionPolicy Bypass -File scripts/new-metas.ps1)",
+      "Bash(powershell -ExecutionPolicy Bypass -File scripts/check-metas.ps1)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)"

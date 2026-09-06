@@ -72,7 +72,7 @@ namespace GameBase.Database.Editor
             if (guids.Length == 0)
             {
                 throw new System.InvalidOperationException(
-                    "No GameDatabase asset found. Create one via Assets > Create > GameBase > Game Database.");
+                    "No GameDatabase asset found. Create one via Assets > Create > GameBase > Database > Game Database.");
             }
 
             var path = AssetDatabase.GUIDToAssetPath(guids[0]);

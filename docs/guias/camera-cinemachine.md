@@ -16,7 +16,9 @@ A API mudou entre as versões e a maioria dos tutoriais na internet é da 2.x:
 
 ## Setup padrão
 
-1. `Main Camera` da cena carrega um `CinemachineBrain` (adicionado automaticamente ao criar a primeira câmera pelo menu `GameObject > Cinemachine`).
+O pacote já está instalado, mas a cena `Main.unity` ainda **não** tem câmera Cinemachine — ela entra junto com a primeira mecânica que precisar de câmera de gameplay. Quando chegar a hora:
+
+1. Crie a primeira câmera pelo menu `GameObject > Cinemachine` — o Unity adiciona o `CinemachineBrain` à `Main Camera` automaticamente.
 2. Cada enquadramento do jogo é uma `CinemachineCamera` própria (gameplay, mira, cutscene, morte...), configurada **no editor ou em prefab** — rigs não se constroem por código.
 3. O Brain blenda sozinho para a câmera ativa de maior `Priority`.
 

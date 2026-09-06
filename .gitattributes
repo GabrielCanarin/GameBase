@@ -63,6 +63,11 @@
 Assets/Plugins/**           linguist-generated
 Packages/packages-lock.json linguist-generated
 # Unity LFS
+# ATENCAO (template): neste repositorio nenhum binario deve entrar de fato no LFS
+# (GitHub nao permite repositorio template com conteudo LFS). As extensoes "lfs"
+# abaixo tem papel duplo: nos jogos derivados ativam o LFS normalmente, e aqui
+# scripts/check-metas.ps1 usa esta mesma lista (git check-attr) para DETECTAR
+# binario rastreado e falhar. Nao remova estas linhas - sem elas o check vira no-op.
 *.cubemap               lfs
 *.unitypackage          lfs
 # 3D models

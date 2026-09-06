@@ -6,7 +6,7 @@ namespace GameBase.Database
 {
     // Root catalog of every Definition in the game, indexed by id.
     // ALWAYS START WITH THE DATA: gameplay values live in Definitions, never hardcoded.
-    [CreateAssetMenu(menuName = "GameBase/Game Database", fileName = "GameDatabase")]
+    [CreateAssetMenu(menuName = "GameBase/Database/Game Database", fileName = "GameDatabase")]
     public sealed class GameDatabase : ScriptableObject
     {
         [SerializeField] private List<Definition> definitions = new List<Definition>();

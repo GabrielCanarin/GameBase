@@ -16,7 +16,7 @@ Detalhes: `docs/arquitetura.md` e `docs/pilares/`.
 ## Requisitos
 
 - **Unity 6000.5.7f1** (via Unity Hub)
-- **Git LFS**: `git lfs install` após clonar (assets binários usam LFS)
+- **Git LFS**: `git lfs install` após clonar — **neste template nenhum binário entra** (ver "Derivando um jogo"); o LFS já configurado no `.gitattributes` assume nos jogos derivados
 - **UnityYAMLMerge** (merge inteligente de cenas/prefabs — configuração local, uma vez por máquina):
 
 ```powershell

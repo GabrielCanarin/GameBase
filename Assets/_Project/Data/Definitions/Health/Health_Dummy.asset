@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e9ab5ad85d74205aa595d3b3fde80ee, type: 3}
   m_Name: Health_Dummy
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   id: health.dummy
   maxHealth: 100
   regenPerSecond: 5

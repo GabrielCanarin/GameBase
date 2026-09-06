@@ -18,6 +18,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1 -Platform <plataf
 4. Para cada falha, mostre o nome completo do teste e a mensagem, e proponha a correção **no código de produção** seguindo o fluxo TDD.
 
 Regras:
+- Detalhes do script e troubleshooting: `docs/guias/rodando-testes.md`.
 - NUNCA enfraqueça ou remova uma asserção para o teste passar.
 - NUNCA marque teste com `[Ignore]` para "resolver" falha.
 - Se a falha revelar teste errado (expectativa incorreta de verdade), explique o porquê antes de alterar o teste.

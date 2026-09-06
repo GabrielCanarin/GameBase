@@ -13,6 +13,13 @@ indent_size = 2
 [*.{json,asmdef,inputactions}]
 indent_size = 2
 
+# Arquivos serializados pelo Unity: o YAML dele grava espaco no fim de linha
+# (ex.: "m_EditorClassIdentifier: ") e nem sempre newline final - nao "consertar",
+# senao todo save do editor vira diff espurio.
+[*.{asset,unity,prefab,meta,anim,controller,mat,inputactions}]
+trim_trailing_whitespace = false
+insert_final_newline = false
+
 [*.cs]
 # Organização
 dotnet_sort_system_directives_first = true

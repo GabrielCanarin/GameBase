@@ -5,7 +5,7 @@ paths:
 
 # Regra: Módulos de Mecânica
 
-Todo módulo em `Assets/Modules/<Nome>/` é uma mecânica **independente e publicável**. Na dúvida, **copie o padrão do Health** (`Assets/Modules/Health/`).
+Todo módulo em `Assets/Modules/<Nome>/` é uma mecânica **independente e publicável**. Na dúvida, **copie o padrão do Health** (`Assets/Modules/Health/`). O raciocínio por trás de cada decisão está em `docs/guias/criando-um-modulo.md`.
 
 ## Anatomia obrigatória
 

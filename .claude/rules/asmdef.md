@@ -20,7 +20,7 @@ GameBase.TestUtilities  → (nada); só asmdefs de teste o referenciam
 GameBase.Modules.X      → GameBase.Core, GameBase.Database
 Game / Game.Editor      → qualquer um acima
 *.Editor                → o runtime correspondente (includePlatforms: ["Editor"])
-*.Tests.*               → o alvo + GameBase.TestUtilities + TestRunners
+*.Tests.*               → o alvo + TestRunners (+ GameBase.TestUtilities se usar SerializedField.Set)
 ```
 
 - **Módulo NUNCA referencia outro módulo** sem discussão explícita com o usuário (quebra a reutilização isolada).

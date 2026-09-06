@@ -26,13 +26,28 @@ function New-MetaContent([System.IO.FileSystemInfo]$item) {
         }
         ".unity" { return $header + "DefaultImporter:`n" + $footer }
         ".prefab" { return $header + "PrefabImporter:`n" + $footer }
+        ".inputactions" {
+            return $header + "ScriptedImporter:`n  internalIDToNameTable: []`n  externalObjects: {}`n  serializedVersion: 2`n  userData: `n  assetBundleName: `n  assetBundleVariant: `n  script: {fileID: 11500000, guid: 8404be70184654265930450def6a9037, type: 3}`n  generateWrapperCode: 0`n  wrapperCodePath: `n  wrapperClassName: `n  wrapperCodeNamespace: `n"
+        }
         default { return $header + "TextScriptImporter:`n" + $footer }
     }
 }
 
+# Mesma regra de ignore do check-metas.ps1: o Unity pula nomes iniciados por "." ou "~",
+# terminados em "~", e tudo dentro deles.
+function Test-UnityIgnored([string]$relativePath) {
+    foreach ($segment in $relativePath.Split("/")) {
+        if ($segment.StartsWith(".") -or $segment.StartsWith("~") -or $segment.EndsWith("~")) { return $true }
+    }
+    return $false
+}
+
 $created = 0
-$items = @(Get-ChildItem -Path $assetsRoot -Recurse -Force | Where-Object { $_.Extension -ne ".meta" -and $_.Name -notlike ".*" })
+$items = @(Get-ChildItem -Path $assetsRoot -Recurse -Force | Where-Object { $_.Extension -ne ".meta" })
 foreach ($item in $items) {
+    $relative = $item.FullName.Substring($assetsRoot.Length + 1).Replace("\", "/")
+    if (Test-UnityIgnored $relative) { continue }
+
     $metaPath = $item.FullName + ".meta"
     if (-not (Test-Path -LiteralPath $metaPath)) {
         [System.IO.File]::WriteAllText($metaPath, (New-MetaContent $item), $utf8NoBom)
