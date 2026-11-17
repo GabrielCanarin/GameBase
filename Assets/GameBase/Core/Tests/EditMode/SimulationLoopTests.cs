@@ -136,6 +136,71 @@ namespace GameBase.Core.Tests
         }
 
         [Test]
+        public void Tick_TickablesRegisteredWithOrders_TicksTheLowerOrderFirst()
+        {
+            var loop = new SimulationLoop();
+            var ticked = new List<string>();
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("later") });
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("earlier") }, -10);
+
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(new[] { "earlier", "later" }, ticked);
+        }
+
+        [Test]
+        public void Tick_TickablesWithTheSameOrder_TickInTheOrderTheyRegistered()
+        {
+            var loop = new SimulationLoop();
+            var ticked = new List<string>();
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("first of five") }, 5);
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("second of five") }, 5);
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("zero") });
+
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(new[] { "zero", "first of five", "second of five" }, ticked);
+        }
+
+        [Test]
+        public void Register_WithAnOrderDuringTick_TakesItsPlaceOnTheNextTick()
+        {
+            var loop = new SimulationLoop();
+            var ticked = new List<string>();
+            var early = new RecordingTickable { OnTick = _ => ticked.Add("early") };
+            var adder = new RecordingTickable();
+            adder.OnTick = _ =>
+            {
+                ticked.Add("adder");
+                loop.Register(early, -10);
+            };
+            loop.Register(adder);
+            loop.Tick(0.5f);
+            ticked.Clear();
+
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(new[] { "early", "adder" }, ticked);
+        }
+
+        [Test]
+        public void Unregister_TickableWithAnOrder_LeavesTheOthersInTheirOrder()
+        {
+            var loop = new SimulationLoop();
+            var ticked = new List<string>();
+            var middle = new RecordingTickable { OnTick = _ => ticked.Add("middle") };
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("last") }, 10);
+            loop.Register(middle);
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("first") }, -10);
+
+            loop.Unregister(middle);
+            loop.Register(new RecordingTickable { OnTick = _ => ticked.Add("second") }, -5);
+            loop.Tick(0.5f);
+
+            Assert.AreEqual(new[] { "first", "second", "last" }, ticked);
+        }
+
+        [Test]
         public void TimeScale_Negative_Throws()
         {
             var loop = new SimulationLoop();

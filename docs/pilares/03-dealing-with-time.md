@@ -18,6 +18,7 @@ O tempo entra na simulação por **um único funil**:
 - Regra que evolui com o tempo → implemente `ITickable` na classe de simulação e registre no `runner.Loop` (via `<X>Component`, `OnEnable`/`OnDisable`).
 - Em teste, não espere frames: `health.Tick(0.5f)` avança meio segundo instantaneamente; `ManualClock.Advance(2f)` idem para tempo absoluto.
 - Pause de gameplay: `runner.Loop.IsPaused = true`. Slow motion/aceleração: `runner.Loop.TimeScale`.
+- Ordem entre tickables: `runner.Loop.Register(tickable, ordem)`. Ordem menor roda antes (o que carrega antes do que é carregado: a plataforma antes de quem está em cima dela); sem ordem vale 0 e, na mesma ordem, vale a de registro.
 
 ## Exemplo no repo
 
