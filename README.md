@@ -66,4 +66,4 @@ Important: **this template repository holds no binary assets** (images, audio, m
 
 ## License
 
-To be defined.
+[MIT](LICENSE) © 2026 Gabriel Canarin Salazar.

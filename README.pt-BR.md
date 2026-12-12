@@ -66,4 +66,4 @@ Importante: **este repositório template não recebe assets binários** (imagens
 
 ## Licença
 
-A definir.
+[MIT](LICENSE) © 2026 Gabriel Canarin Salazar.
