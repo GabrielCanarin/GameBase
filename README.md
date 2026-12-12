@@ -1,67 +1,69 @@
 # GameBase
 
-Template base em Unity 6 (URP, 3D) para desenvolvimento de jogos guiado por IA, com TDD e arquitetura modular. Este repositório é o ponto de partida dos jogos: clone, derive e desenvolva com as regras já codificadas para o assistente (Claude Code) seguir.
+**English** | [Português](README.pt-BR.md)
 
-## Filosofia (os 6 pilares)
+A Unity 6 (URP, 3D) base template for AI-guided game development, built on TDD and a modular architecture. This repository is the starting point for new games: clone it, derive from it and build with the rules already written down for the assistant (Claude Code) to follow.
 
-1. **Game Database — always start with the data**: valores de gameplay vivem em ScriptableObjects (`Definition`) catalogados no `GameDatabase.asset`, nunca no código.
-2. **Simulation & View**: regras em classes C# puras testáveis; MonoBehaviours são adapters/views finos.
-3. **Dealing With Time**: o tempo entra por um único funil (`SimulationLoop`/`ITickable`) — pause, timescale e testes determinísticos de graça.
-4. **Reusable Systems & Glue**: cada mecânica é um módulo independente em `Assets/Modules/`, documentado e publicável.
-5. **DOD + TDD**: dados separados de lógica; lógica nasce de teste vermelho.
-6. **Performance by Default**: zero alocação por frame em hot path, pooling e referências cacheadas — o jogo nunca pesa por culpa do código.
+## Philosophy (the 6 pillars)
 
-Detalhes: `docs/arquitetura.md` e `docs/pilares/`.
+1. **Game Database, always start with the data.** Gameplay values live in ScriptableObjects (`Definition`) registered in `GameDatabase.asset`, never in code.
+2. **Simulation and View.** Rules live in plain, testable C# classes. MonoBehaviours are thin adapters and views.
+3. **Dealing With Time.** Time enters through a single entry point (`SimulationLoop` and `ITickable`), so pause, time scale and deterministic tests come for free.
+4. **Reusable Systems and Glue.** Each mechanic is an independent module in `Assets/Modules/`, documented and ready to publish.
+5. **DOD and TDD.** Data is kept apart from logic, and logic starts from a failing test.
+6. **Performance by Default.** No per-frame allocations in hot paths, pooling and cached references, so the code never makes the game heavy.
 
-## Requisitos
+Details in `docs/arquitetura.md` and `docs/pilares/` (written in Portuguese).
 
-- **Unity 6000.5.7f1** (via Unity Hub)
-- **Git LFS**: `git lfs install` após clonar — **neste template nenhum binário entra** (ver "Derivando um jogo"); o LFS já configurado no `.gitattributes` assume nos jogos derivados
-- **UnityYAMLMerge** (merge inteligente de cenas/prefabs — configuração local, uma vez por máquina):
+## Requirements
+
+- **Unity 6000.5.7f1** (through Unity Hub)
+- **Git LFS:** run `git lfs install` after cloning. **This template holds no binary files** (see "Deriving a game"). The LFS setup in `.gitattributes` takes over in derived games
+- **UnityYAMLMerge** for smart merging of scenes and prefabs, configured once per machine:
 
 ```powershell
 git config merge.unityyamlmerge.name "Unity SmartMerge"
 git config merge.unityyamlmerge.driver "\"C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/Tools/UnityYAMLMerge.exe\" merge -p %O %B %A %A"
 ```
 
-## Começando
+## Getting started
 
-1. Clone (ou use como template) e abra a pasta no Unity Hub.
-2. Abra `Assets/_Project/Scenes/Main.unity`.
-3. Rode os testes: editor fechado, `powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1` (ou pelo Test Runner no editor). Tudo verde = ambiente ok.
+1. Clone the repository (or use it as a template) and open the folder in Unity Hub.
+2. Open `Assets/_Project/Scenes/Main.unity`.
+3. Run the tests with the editor closed: `powershell -ExecutionPolicy Bypass -File scripts/run-tests.ps1`, or use the Test Runner in the editor. All green means the setup is fine.
 
-## Estrutura
+## Structure
 
-| Caminho | Propósito |
+| Path | Purpose |
 |---|---|
-| `Assets/GameBase/` | Núcleo reutilizável (Core + Database) |
-| `Assets/Modules/` | Módulos de mecânica — `Health/` é a referência viva |
-| `Assets/_Project/` | O jogo: cenas, settings, dados, composição |
-| `docs/` | Arquitetura, pilares e guias |
-| `.claude/` | Rules por tipo de arquivo, commands e permissões do assistente |
-| `scripts/` | `run-tests.ps1` (suíte via CLI), `new-metas.ps1` (gera `.meta`), `check-metas.ps1` (confere metas e binários) |
+| `Assets/GameBase/` | Reusable core (Core and Database) |
+| `Assets/Modules/` | Mechanic modules. `Health/` is the living reference |
+| `Assets/_Project/` | The game itself: scenes, settings, data and composition |
+| `docs/` | Architecture, pillars and guides |
+| `.claude/` | Rules per file type, commands and assistant permissions |
+| `scripts/` | `run-tests.ps1` (test suite from the CLI), `new-metas.ps1` (creates missing `.meta` files) and `check-metas.ps1` (checks metas and binaries) |
 
-## Desenvolvendo com Claude Code
+## Developing with Claude Code
 
-O `CLAUDE.md` orienta o assistente; as rules em `.claude/rules/` carregam automaticamente por tipo de arquivo. Comandos:
+`CLAUDE.md` guides the assistant, and the rules in `.claude/rules/` load automatically by file type. Commands:
 
-| Comando | Faz |
+| Command | What it does |
 |---|---|
-| `/tdd <feature>` | Fluxo red-green-refactor começando pelo dado |
-| `/novo-modulo <Nome>` | Estrutura completa de módulo novo |
-| `/novo-dado <Tipo> <nome>` | Instância de Definition registrada no database |
-| `/rodar-testes [plataforma]` | Suíte via CLI com relatório de falhas |
-| `/publicar-modulo <Nome>` | Checklist + arquivos UPM para publicação |
+| `/tdd <feature>` | Red, green, refactor flow that starts from the data |
+| `/novo-modulo <Name>` | Full structure for a new module |
+| `/novo-dado <Type> <name>` | New `Definition` instance registered in the database |
+| `/rodar-testes [platform]` | Runs the suite from the CLI and reports failures |
+| `/publicar-modulo <Name>` | Checklist and UPM files to publish a module |
 
-## Derivando um jogo
+## Deriving a game
 
-Importante: **este repositório template não recebe assets binários** (imagens, áudio, modelos) — o GitHub não permite marcar como template repositórios com conteúdo LFS. Arte vive nos jogos derivados, onde o LFS já configurado no `.gitattributes` assume automaticamente.
+Important: **this template repository holds no binary assets** (images, audio, models), because GitHub does not allow a repository with LFS content to be marked as a template. Art lives in the derived games, where the LFS setup in `.gitattributes` takes over automatically.
 
-1. Novo repositório a partir deste template.
-2. Renomeie produto/empresa em `ProjectSettings > Player`.
-3. Desenvolva as mecânicas como módulos (`/novo-modulo`) e o específico do jogo em `_Project`.
-4. Módulo maduro pode voltar para o template ou ser publicado (`/publicar-modulo`).
+1. Create a new repository from this template.
+2. Rename the product and company in `ProjectSettings > Player`.
+3. Build mechanics as modules (`/novo-modulo`) and game-specific code in `_Project`.
+4. A mature module can come back to the template or be published (`/publicar-modulo`).
 
-## Licença
+## License
 
-A definir.
+To be defined.
